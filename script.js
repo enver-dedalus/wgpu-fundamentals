@@ -62,7 +62,7 @@ async function main(device) {
         colorAttachments: [
             {
                 // view: <- to be filled out when we render
-                clearValue: [0.3, 0.3, 0.3, 1],
+                clearValue: [1, 1, 1, 1],
                 loadOp: 'clear',
                 storeOp: 'store',
             },
@@ -80,7 +80,7 @@ async function main(device) {
         // make a render pass encoder to encode render specific commands
         const pass = encoder.beginRenderPass(renderPassDescriptor);
         pass.setPipeline(pipeline);
-        pass.draw(3);  // call our vertex shader 3 times
+        pass.draw(6);  // call our vertex shader 3 times
         pass.end();
 
         const commandBuffer = encoder.finish();
